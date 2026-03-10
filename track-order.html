@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <title>Track Your Order | Denim Factory</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="/src/style.css" />
+    
+    <style>
+        .track-order-main {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 1.5rem;
+            background-color: var(--bg-primary);
+        }
+        
+        .track-container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 3rem 2.5rem;
+            border: 1px solid var(--border);
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .track-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(30, 144, 255, 0.1);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .track-icon i {
+            width: 30px;
+            height: 30px;
+        }
+        
+        .track-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+        
+        .track-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+        }
+        
+        .track-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        
+        .input-group {
+            text-align: left;
+        }
+        
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .input-group input {
+            width: 100%;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 1rem 1.2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            outline: none;
+        }
+        
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.2);
+        }
+        
+        .input-group input::placeholder {
+            color: var(--text-tertiary);
+        }
+        
+        .track-btn {
+            background: var(--primary);
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 1.2rem;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+            transition: var(--transition);
+            width: 100%;
+        }
+        
+        .track-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 144, 255, 0.4);
+        }
+        
+        .track-help {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+        }
+        
+        .track-help a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .track-help a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Loading state */
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .track-btn.loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: not-allowed;
+            opacity: 0.9;
+        }
+        
+        .track-btn.loading .btn-text {
+            display: none;
+        }
+        
+        .track-btn.loading .loading-spinner {
+            display: block;
+            margin-right: 8px;
+        }
+        .track-btn.loading::after {
+            content: "TRACKING...";
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Promo Bar -->
+    <div class="promo-bar">
+        <p>FREE SHIPPING ON ALL ORDERS | EXTRA 10% OFF ON PREPAID ORDERS</p>
+        <div class="promo-links">
+            <a href="/track-order.html">Track Order</a>
+            <a href="/login.html">Log In</a>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-container">
+            <!-- Mobile Menu Btn -->
+            <button class="menu-btn mobile-only">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <!-- Logo -->
+            <a href="/" class="logo">
+                <img src="/images/df-logo.png" alt="Denim Factory" class="logo-img">
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="desktop-nav hide-mobile">
+                <ul class="nav-links">
+                    <li><a href="/">KOREAN SHIRTS <span class="badge">HOT</span></a></li>
+                    <li><a href="/">SUMMER WEAR</a></li>
+                    <li><a href="/">BOTTOM CUT JEANS</a></li>
+                    <li><a href="/">OVERSIZED T-SHIRTS</a></li>
+                </ul>
+            </nav>
+
+            <!-- Search Bar -->
+            <div class="search-box hide-mobile">
+                <input type="text" placeholder="Search for T-shirts, Jeans, Shirts...">
+                <button class="search-btn"><i data-lucide="search"></i></button>
+            </div>
+
+            <!-- Icons -->
+            <div class="header-icons">
+                <button class="icon-btn mobile-only"><i data-lucide="search"></i></button>
+                <button class="icon-btn hide-mobile"><i data-lucide="heart"></i></button>
+                <button class="icon-btn cart-btn">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="cart-count">2</span>
+                </button>
+                <a href="/login.html" class="icon-btn hide-mobile"><i data-lucide="user"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Sidebar Menu Overlay -->
+    <div class="sidebar-overlay"></div>
+    <div class="mobile-sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <button class="close-sidebar"><i data-lucide="x"></i></button>
+        </div>
+        <ul class="sidebar-links">
+            <li><a href="/">Korean Shirts</a></li>
+            <li><a href="/">Summer Wear</a></li>
+            <li><a href="/">Bottom Cut Jeans</a></li>
+            <li><a href="/">Oversized T-Shirts</a></li>
+            <li><a href="/login.html">My Account</a></li>
+            <li><a href="/track-order.html">Track Order</a></li>
+        </ul>
+    </div>
+
+    <!-- MAIN TRACKING CONTENT -->
+    <main class="track-order-main">
+        <div class="track-container">
+            <div class="track-icon">
+                <i data-lucide="package"></i>
+            </div>
+            <h1 class="track-title">Track Your Order</h1>
+            <p class="track-subtitle">Enter your Order ID or AWB Tracking Number below to check the current delivery status of your package.</p>
+            
+            <form class="track-form" id="trackingForm">
+                <div class="input-group">
+                    <label for="trackInput">Order ID / Tracking Number</label>
+                    <input type="text" id="trackInput" placeholder="e.g. DF-AWB-123456789" required autocomplete="off">
+                </div>
+                
+                <button type="submit" class="track-btn" id="trackSubmitBtn">
+                    <span class="btn-text">TRACK ORDER</span>
+                    <div class="loading-spinner"></div>
+                </button>
+            </form>
+            
+            <p class="track-help">
+                Can't find your tracking number? <br>
+                Please <a href="#contact">Contact Support</a>
+            </p>
+        </div>
+    </main>
+
+    <!-- Detailed Footer (E-commerce Style) -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col brand-col">
+                <a href="/" class="footer-logo"><img src="/images/df-logo.png" alt="Denim Factory" class="logo-img" style="max-height: 50px;"></a>
+                <p>Your ultimate destination for premium menswear online. Shop high-quality basics, denim, and trendy streetwear curated for the modern man.</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/denim_factory_kanpur?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i data-lucide="instagram"></i></a>
+                    <a href="#"><i data-lucide="facebook"></i></a>
+                    <a href="#"><i data-lucide="twitter"></i></a>
+                    <a href="#"><i data-lucide="youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>NEED HELP?</h3>
+                <ul class="footer-links">
+                    <li><a href="/track-order.html">Track Your Order</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>CATEGORIES</h3>
+                <ul class="footer-links">
+                    <li><a href="/">T-Shirts</a></li>
+                    <li><a href="/">Shirts</a></li>
+                    <li><a href="/">Jeans</a></li>
+                    <li><a href="/">Korean Shirts</a></li>
+                    <li><a href="/">Summer Collection</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col" id="contact">
+                <h3>VISIT OUR STORE</h3>
+                <p>88/571 Chaman Ganj, Prem Nagar, Kanpur, Uttar Pradesh 208001</p>
+                
+                <a href="https://maps.google.com/?q=88/571+Chaman+Ganj,+Kanpur" target="_blank" class="map-btn">
+                    <i data-lucide="map-pin"></i> GET DIRECTIONS
+                </a>
+                
+                <div class="quick-contact" style="margin-top: 2rem;">
+                    <p><i data-lucide="phone"></i> +91 8317029215</p>
+                    <p><i data-lucide="clock"></i> Open: 10AM - 10PM</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Denim Factory. All Rights Reserved.</p>
+            <div class="payment-icons">
+                <span>VISA</span>
+                <span>MASTERCARD</span>
+                <span>UPI</span>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+    <script>
+        // Simple loading simulation script for the tracking form
+        document.getElementById('trackingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('trackSubmitBtn');
+            const input = document.getElementById('trackInput');
+            
+            if(input.value.trim() !== '') {
+                btn.classList.add('loading');
+                
+                // Simulate network request
+                setTimeout(() => {
+                    btn.classList.remove('loading');
+                    alert(`Tracking details for: ${input.value}\n\nYour order has been shipped and is scheduled to be delivered by tomorrow!`);
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+</html>

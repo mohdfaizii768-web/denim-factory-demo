@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <title>Denim Factory | Online Shopping for Men</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+    <!-- Top Promo Bar -->
+    <div class="promo-bar">
+        <p>FREE SHIPPING ON ALL ORDERS | EXTRA 10% OFF ON PREPAID ORDERS</p>
+        <div class="promo-links">
+            <a href="/track-order.html">Track Order</a>
+            <a href="/login.html">Log In</a>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-container">
+            <!-- Mobile Menu Btn -->
+            <button class="menu-btn mobile-only">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <!-- Logo -->
+            <a href="/" class="logo">
+                <img src="/images/df-logo.png" alt="Denim Factory" class="logo-img">
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="desktop-nav hide-mobile">
+                <ul class="nav-links">
+                    <li><a href="#" class="active">KOREAN SHIRTS <span class="badge">HOT</span></a></li>
+                    <li><a href="#">SUMMER WEAR</a></li>
+                    <li><a href="#">BOTTOM CUT JEANS</a></li>
+                    <li><a href="#">OVERSIZED T-SHIRTS</a></li>
+                </ul>
+            </nav>
+
+            <!-- Search Bar -->
+            <div class="search-box hide-mobile">
+                <input type="text" placeholder="Search for T-shirts, Jeans, Shirts...">
+                <button class="search-btn"><i data-lucide="search"></i></button>
+            </div>
+
+            <!-- Icons -->
+            <div class="header-icons">
+                <button class="icon-btn mobile-only"><i data-lucide="search"></i></button>
+                <button class="icon-btn hide-mobile"><i data-lucide="heart"></i></button>
+                <button class="icon-btn cart-btn">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="cart-count">2</span>
+                </button>
+                <a href="/login.html" class="icon-btn hide-mobile"><i data-lucide="user"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Sidebar Menu Overlay -->
+    <div class="sidebar-overlay"></div>
+    <div class="mobile-sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <button class="close-sidebar"><i data-lucide="x"></i></button>
+        </div>
+        <ul class="sidebar-links">
+            <li><a href="#">Korean Shirts</a></li>
+            <li><a href="#">Summer Wear</a></li>
+            <li><a href="#">Bottom Cut Jeans</a></li>
+            <li><a href="#">Oversized T-Shirts</a></li>
+            <li><a href="/login.html">My Account</a></li>
+            <li><a href="/track-order.html">Track Order</a></li>
+        </ul>
+    </div>
+
+    <main>
+        <!-- Home Slider / Hero Banner -->
+        <section class="hero-section">
+            <div class="hero-banner">
+                <img src="/images/store-hero.jpg" alt="Hero Banner" class="hero-image desktop-img">
+                <img src="/images/store-hero.jpg" alt="Hero Banner" class="hero-image mobile-img">
+                
+                <div class="hero-content">
+                    <h1>THE SUMMER ARTICALS</h1>
+                    <p>50% OFF ON SUMMER WEARS & TRENDING FASHION</p>
+                    <a href="#" class="btn-primary-solid">SHOP NOW</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Circular Categories -->
+        <section class="section-container">
+            <h2 class="section-title">SHOP BY CATEGORY</h2>
+            <div class="category-strip">
+                <a href="#" class="category-circle">
+                    <div class="cat-img-wrap"><img src="/images/shirts.png" alt="Shirts"></div>
+                    <span>Shirts</span>
+                </a>
+                <a href="#" class="category-circle">
+                    <div class="cat-img-wrap"><img src="/images/tshirts.png" alt="T-Shirts"></div>
+                    <span>T-Shirts</span>
+                </a>
+                <a href="#" class="category-circle">
+                    <div class="cat-img-wrap"><img src="/images/jeans.png" alt="Jeans"></div>
+                    <span>Jeans</span>
+                </a>
+                <a href="#" class="category-circle">
+                    <div class="cat-img-wrap"><img src="/images/hero.png" alt="Korean"></div>
+                    <span>Korean</span>
+                </a>
+                <a href="#" class="category-circle">
+                    <div class="cat-img-wrap"><img src="/images/shirts.png" alt="Polos"></div>
+                    <span>Polos</span>
+                </a>
+                <a href="#" class="category-circle">
+                    <div class="cat-img-wrap"><img src="/images/tshirts.png" alt="Oversized"></div>
+                    <span>Oversized</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Big Banner Promo -->
+        <section class="section-container">
+            <div class="promo-banner-wide">
+                <img src="/images/eid-collection-banner.jpg" alt="New Eid Collections">
+                <div class="promo-overlay-text">
+                    <h2>NEW EID COLLECTIONS</h2>
+                    <p>BUY SHIRT , T-SHIRT ,  JEANS AT AFFORDABLE PRICE</p>
+                    <a href="#" class="btn-primary-solid">EXPLORE COLLECTION</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Grid - New Arrivals -->
+        <section class="section-container">
+            <h2 class="section-title">NEW ARRIVALS</h2>
+            <div class="product-grid">
+                
+                <!-- Product Card 1 -->
+                <div class="product-card">
+                    <div class="p-img-box">
+                        <img src="/images/blue-shirt.png" alt="Product Image" class="p-img">
+                        <div class="p-badges">
+                            <span class="badge-new">NEW</span>
+                        </div>
+                        <button class="wishlist-btn-card"><i data-lucide="heart"></i></button>
+                        <!-- Hover Add To Cart -->
+                        <div class="add-to-cart-overlay">
+                            <button class="quick-add-btn">ADD TO CART</button>
+                        </div>
+                    </div>
+                    <div class="p-details">
+                        <div class="p-brand">DENIM FACTORY</div>
+                        <h3 class="p-name">Navy Blue Checked Casual Shirt</h3>
+                        <div class="p-pricing">
+                            <span class="price-current">₹899</span>
+                            <span class="price-old">₹1799</span>
+                            <span class="price-discount">50% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="product-card">
+                    <div class="p-img-box">
+                        <img src="/images/black-tshirt-skull.png" alt="Product Image" class="p-img">
+                        <button class="wishlist-btn-card"><i data-lucide="heart"></i></button>
+                        <div class="add-to-cart-overlay">
+                            <button class="quick-add-btn">ADD TO CART</button>
+                        </div>
+                    </div>
+                    <div class="p-details">
+                        <div class="p-brand">DENIM FACTORY</div>
+                        <h3 class="p-name">Black Oversized Graphic T-Shirt</h3>
+                        <div class="p-pricing">
+                            <span class="price-current">₹599</span>
+                            <span class="price-old">₹1199</span>
+                            <span class="price-discount">50% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="product-card">
+                    <div class="p-img-box">
+                        <img src="/images/jeans.png" alt="Product Image" class="p-img">
+                        <div class="p-badges">
+                            <span class="badge-bestseller">BESTSELLER</span>
+                        </div>
+                        <button class="wishlist-btn-card"><i data-lucide="heart"></i></button>
+                        <div class="add-to-cart-overlay">
+                            <button class="quick-add-btn">ADD TO CART</button>
+                        </div>
+                    </div>
+                    <div class="p-details">
+                        <div class="p-brand">DENIM FACTORY</div>
+                        <h3 class="p-name">Classic Ice Blue Slim Fit Jeans</h3>
+                        <div class="p-pricing">
+                            <span class="price-current">₹1299</span>
+                            <span class="price-old">₹2599</span>
+                            <span class="price-discount">50% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="product-card">
+                    <div class="p-img-box">
+                        <img src="/images/shirts.png" alt="Product Image" class="p-img">
+                        <button class="wishlist-btn-card"><i data-lucide="heart"></i></button>
+                        <div class="add-to-cart-overlay">
+                            <button class="quick-add-btn">ADD TO CART</button>
+                        </div>
+                    </div>
+                    <div class="p-details">
+                        <div class="p-brand">DENIM FACTORY</div>
+                        <h3 class="p-name">Olive Green Mandarin Collar Shirt</h3>
+                        <div class="p-pricing">
+                            <span class="price-current">₹799</span>
+                            <span class="price-old">₹1599</span>
+                            <span class="price-discount">50% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="view-all-container">
+                <a href="#" class="view-all-link">View All Products <i data-lucide="arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- Grid Promo (Shop The Look) -->
+        <section class="section-container">
+            <h2 class="section-title">SHOP THE LOOK</h2>
+            <div class="look-grid">
+                <div class="look-item">
+                    <img src="/images/hero.png" alt="Streetwear Collection">
+                    <div class="look-content">
+                        <h3>STREETWEAR</h3>
+                        <p>Oversized fits for everyday.</p>
+                        <a href="#">Shop Now</a>
+                    </div>
+                </div>
+                <div class="look-item">
+                    <img src="/images/shirts.png" alt="Formal Collection">
+                    <div class="look-content">
+                        <h3>SMART CASUALS</h3>
+                        <p>For office and beyond.</p>
+                        <a href="#">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits/Features -->
+        <section class="features-section">
+            <div class="feature-item">
+                <i data-lucide="truck"></i>
+                <div class="feature-text">
+                    <h4>Fast & Free Shipping</h4>
+                    <p>On all prepaid orders</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i data-lucide="rotate-ccw"></i>
+                <div class="feature-text">
+                    <h4>15 Days Returns</h4>
+                    <p>No questions asked</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i data-lucide="shield-check"></i>
+                <div class="feature-text">
+                    <h4>100% Secure Payments</h4>
+                    <p>Checkout safely</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Detailed Footer (E-commerce Style) -->
+    <footer class="footer">
+        <div class="footer-container">
+            
+            <div class="footer-col brand-col">
+                <a href="/" class="footer-logo"><img src="/images/df-logo.png" alt="Denim Factory" class="logo-img" style="max-height: 50px;"></a>
+                <p>Your ultimate destination for premium menswear online. Shop high-quality basics, denim, and trendy streetwear curated for the modern man.</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/denim_factory_kanpur?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i data-lucide="instagram"></i></a>
+                    <a href="#"><i data-lucide="facebook"></i></a>
+                    <a href="#"><i data-lucide="twitter"></i></a>
+                    <a href="#"><i data-lucide="youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>NEED HELP?</h3>
+                <ul class="footer-links">
+                    <li><a href="/track-order.html">Track Your Order</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>CATEGORIES</h3>
+                <ul class="footer-links">
+                    <li><a href="#">T-Shirts</a></li>
+                    <li><a href="#">Shirts</a></li>
+                    <li><a href="#">Jeans</a></li>
+                    <li><a href="#">Korean Shirts</a></li>
+                    <li><a href="#">Summer Collection</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>VISIT OUR STORE</h3>
+                <p>88/571 Chaman Ganj, Prem Nagar, Kanpur, Uttar Pradesh 208001</p>
+                
+                <a href="https://maps.google.com/?q=88/571+Chaman+Ganj,+Kanpur" target="_blank" class="map-btn">
+                    <i data-lucide="map-pin"></i> GET DIRECTIONS
+                </a>
+                
+                <div class="quick-contact" style="margin-top: 2rem;">
+                    <p><i data-lucide="phone"></i> +91 8317029215</p>
+                    <p><i data-lucide="clock"></i> Open: 10AM - 10PM</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Denim Factory. All Rights Reserved.</p>
+            <div class="payment-icons">
+                <!-- Use text/icons to represent payments -->
+                <span>VISA</span>
+                <span>MASTERCARD</span>
+                <span>UPI</span>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
